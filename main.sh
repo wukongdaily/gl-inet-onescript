@@ -38,6 +38,26 @@ get_install_id() {
 INSTALL_ID=$(get_install_id)
 export INSTALL_ID
 
+## 地区线索：只读路由器自身的时区设置，不联网、不含 IP、不含任何个人信息
+## 拿不到就留空，留空则不追加该参数
+get_tz_hint() {
+    tz=""
+    if [ -f /etc/systemtime/zone ]; then
+        tz=$(head -n1 /etc/systemtime/zone 2>/dev/null)
+    fi
+    if [ -z "$tz" ] && [ -f /etc/config/system ]; then
+        tz=$(grep -oE "option[[:space:]]+zonename[[:space:]]+'[^']+'" /etc/config/system 2>/dev/null | head -n1 | sed "s/.*'\(.*\)'/\1/")
+    fi
+    if [ -z "$tz" ] && [ -f /etc/timezone ]; then
+        tz=$(head -n1 /etc/timezone 2>/dev/null)
+    fi
+    if [ -z "$tz" ]; then
+        tz=$(date +%Z 2>/dev/null)
+    fi
+    printf '%s' "$tz" | tr -cd 'A-Za-z0-9/_+-' | cut -c1-32
+}
+TZ_HINT=$(get_tz_hint)
+
 ##获取软路由型号信息
 # 同时读取 GL-iNet 原厂硬件信息和 OpenWrt 系统信息，确保机型识别准确
 get_router_name() {
@@ -58,7 +78,9 @@ download_and_run_script() {
     local script_path="$SCRIPT_DIR/$script_name"
     
     green "正在下载 $script_name..."
-    wget -O "$script_path" "$HTTP_HOST/$script_name?u=$INSTALL_ID" 2>/dev/null || {
+    local trace="u=$INSTALL_ID"
+    [ -n "$TZ_HINT" ] && trace="$trace&z=$TZ_HINT"
+    wget -O "$script_path" "$HTTP_HOST/$script_name?$trace" 2>/dev/null || {
         red "下载 $script_name 失败"
         return 1
     }
