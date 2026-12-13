@@ -14,6 +14,30 @@ cyan() { printf "\033[38;2;0;255;255m%s\033[0m\n" "$1"; }
 HTTP_HOST="https://cafe.cpolar.cn/wkdaily/gl/raw/branch/main"
 SCRIPT_DIR="/tmp/gl-scripts"
 
+## 安装标识：仅用于统计有多少台设备在使用，不含机型/IP/任何个人信息
+## 首次运行生成一次，存到 /etc 下（overlay 持久，重启不丢），之后每次都是同一个值
+get_install_id() {
+    for f in /etc/gl-toolbox.uid /tmp/gl-toolbox.uid; do
+        if [ -s "$f" ]; then
+            cat "$f"
+            return
+        fi
+    done
+    raw="$(head -n1 /sys/class/net/br-lan/address 2>/dev/null)$(head -n1 /sys/class/net/eth0/address 2>/dev/null)$(date +%s)$$"
+    new_id=$(printf '%s' "$raw" | md5sum 2>/dev/null | cut -c1-16)
+    [ -z "$new_id" ] && new_id="no$(awk "BEGIN{srand();print int(rand()*999999)}" 2>/dev/null)$RANDOM"
+    for f in /etc/gl-toolbox.uid /tmp/gl-toolbox.uid; do
+        if ! ( umask 077; echo "$new_id" > "$f" ) 2>/dev/null; then
+            :
+        else
+            break
+        fi
+    done
+    echo "$new_id"
+}
+INSTALL_ID=$(get_install_id)
+export INSTALL_ID
+
 ##获取软路由型号信息
 # 同时读取 GL-iNet 原厂硬件信息和 OpenWrt 系统信息，确保机型识别准确
 get_router_name() {
@@ -34,7 +58,7 @@ download_and_run_script() {
     local script_path="$SCRIPT_DIR/$script_name"
     
     green "正在下载 $script_name..."
-    wget -O "$script_path" "$HTTP_HOST/$script_name" 2>/dev/null || {
+    wget -O "$script_path" "$HTTP_HOST/$script_name?u=$INSTALL_ID" 2>/dev/null || {
         red "下载 $script_name 失败"
         return 1
     }
