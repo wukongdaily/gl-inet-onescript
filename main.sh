@@ -61,8 +61,10 @@ fetch_province_once() {
         fi
     done
 }
-# 后台异步获取省份，不阻塞主流程；若脚本结束前还没写完，下次运行再补
-fetch_province_once &
+# 同步获取省份：仅在缓存为空时触发一次，wget -T 3 已封顶 ~3s，命中缓存后秒回。
+# 原为后台异步 `fetch_province_once &`，但紧接着就同步读缓存，后台那次网络查询来不及写完，
+# 导致 PROVINCE 恒为空、上报永远不带 &r=（省份统计全缺）。改为同步后首报即可带上省份。
+fetch_province_once
 PROVINCE=$(get_province)
 
 ## 地区线索：只读路由器自身的时区设置，不联网、不含 IP、不含任何个人信息
