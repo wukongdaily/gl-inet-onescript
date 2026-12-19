@@ -168,6 +168,9 @@ auto_detect_and_run() {
         *MT-2500* | *mt2500* | *MT2500*)
             download_and_run_script "gl-inet.sh"
         ;;
+        *VB7200BE* | *vb7200be* | *VB7200* | *vb7200*)
+            download_and_run_script "gl-inet-op25.sh"
+        ;;
         *)
             red "抱歉，暂不支持该机型: $gl_name"
             echo "您可以手动选择机型运行对应脚本"
@@ -198,6 +201,7 @@ select_model() {
     echo
     green "13. MT-3000 换分区助手 (U盘扩容)"
     green "14. GL-iNet MT-3600BE (OP25固件)"
+    green "15. GL-iNet VB7200BE (OP25固件)"
     echo
     echo " Q. 退出"
     echo
@@ -240,6 +244,9 @@ select_model() {
             else
                 download_and_run_script "mt3600.sh"
             fi
+        ;;
+        15)
+            download_and_run_script "gl-inet-op25.sh"
         ;;
         q | Q)
             echo "退出"
