@@ -19,6 +19,7 @@
 <img alt="Static Badge" src="https://img.shields.io/badge/MT3600BE-0?style=flat-square&logoColor=8A2BE2&label=%E5%9E%8B%E5%8F%B7&labelColor=000000&color=5e0774"> 
 <img alt="Static Badge" src="https://img.shields.io/badge/MT5000-0?style=flat-square&logoColor=8A2BE2&label=%E5%9E%8B%E5%8F%B7&labelColor=000000&color=8d8ab9"> 
 <img alt="Static Badge" src="https://img.shields.io/badge/Mudi7^E5800-0?style=flat-square&logoColor=8A2BE2&label=%E5%9E%8B%E5%8F%B7&labelColor=000000&color=316EE8"> 
+<img alt="Static Badge" src="https://img.shields.io/badge/VB7200BE-0?style=flat-square&logoColor=8ABBD2&label=%E5%9E%8B%E5%8F%B7&labelColor=000000&color=862633"> 
 
 
 
@@ -45,7 +46,7 @@ sh -c "$(curl -fsSL https://cafe.cpolar.cn/wkdaily/gl/raw/branch/main/main.sh)"
 - GL-iNet Mudi 7 (GL-E5800) 
 - GL-iNet MT-2500A / MT-3000 / MT-6000 OP21
 - OP24 MT3000/6000专用脚本 24.10.4
-- OP25 MT3600BE/MT3000/6000专用脚本 25.12.5
+- OP25 MT3600BE/MT3000/5000/6000/云帆V7 专用脚本 25.12
 
 ### 单独机型脚本
 
