@@ -105,7 +105,7 @@ add_dhcp_domain() {
 add_author_info() {
     uci set system.@system[0].description='wukongdaily'
     uci set system.@system[0].notes='文档说明:
-    https://tvhelper.cpolar.cn/'
+    https://wukongdaily.github.io/'
     uci commit system
     
     sed -i "s/boardinfo.kernel,_('Local Time')/boardinfo.kernel,'脚本美化','wukongdaily',_('Local Time')/" /www/luci-static/resources/view/status/include/10_system.js
@@ -127,7 +127,7 @@ setup_base_init() {
 
 show_completion_message() {
     green "安装完毕！请使用8080端口访问luci界面：http://192.168.8.1:8080"
-    green "作者更多动态务必收藏：https://tvhelper.cpolar.cn/"
+    green "作者更多动态务必收藏：https://wukongdaily.github.io/"
 }
 
 # ============================================================================
@@ -324,7 +324,7 @@ download_lib_quickstart() {
 do_install_new_quickstart() {
     hide_ui_elements
     green "首页风格安装完毕！请使用8080端口访问luci界面：http://192.168.8.1:8080"
-    green "作者更多动态务必收藏：https://tvhelper.cpolar.cn/"
+    green "作者更多动态务必收藏：https://wukongdaily.github.io/"
 }
 
 # ============================================================================

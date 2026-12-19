@@ -80,7 +80,7 @@ update_luci_app_quickstart() {
         do_install_new_quickstart
         yellow "恭喜您!现在你的路由器已经变成iStoreOS风格啦!"
         green "现在您可以访问8080端口 查看是否生效 http://192.168.8.1:8080"
-        green "更多up主项目和动态 请务必收藏我的导航站 https://tvhelper.cpolar.cn"
+        green "更多up主项目和动态 请务必收藏我的导航站 https://wukongdaily.github.io"
     else
         red "请先执行第一项 一键iStoreOS风格化"
     fi

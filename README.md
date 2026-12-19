@@ -117,5 +117,5 @@ gl/
 
 ## 🔗 相关链接
 
-- 作者导航站：https://tvhelper.cpolar.cn
+- 作者导航站：https://wukongdaily.github.io
 - 项目赞助：https://wkdaily.cpolar.cn/01
