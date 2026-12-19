@@ -4,6 +4,8 @@
 
 HTTP_HOST="https://cafe.cpolar.cn/wkdaily/gl/raw/branch/main"
 LIB_COMMON="/tmp/lib-common.sh"
+# 标记“已完成一键风格化”的持久文件（/etc 为 overlay，重启保留）；quickstart 菜单项据此判断前置条件
+STYLE_FLAG="/etc/gl-toolbox.style"
 
 # 下载并加载公共库
 load_common_lib() {
@@ -38,6 +40,10 @@ install_istore_os_style() {
 
 # 首页和网络向导
 do_quickstart() {
+    if [ ! -f "$STYLE_FLAG" ]; then
+        red "请先执行选项 1（一键iStoreOS风格化）完成基础环境，再安装 istoreos 风格的首页和网络向导。"
+        return 1
+    fi
     download_lib_quickstart
     download_luci_quickstart
     opkg install /tmp/ipk_downloads/*.ipk
@@ -72,7 +78,7 @@ run_quick_install() {
     install_istore_os_style
     setup_base_init
     do_istore
-    do_quickstart
+    : > "$STYLE_FLAG"
     show_completion_message
 }
 
@@ -110,6 +116,8 @@ while true; do
     echo
     light_magenta " 6. 恢复出厂设置/重置路由器"
     echo
+    light_magenta " 7. 安装istoreos风格的首页和网络向导"
+    echo
     echo " Q. 退出本程序"
     echo
     read -p "请选择一个选项: " choice
@@ -132,6 +140,9 @@ while true; do
         ;;
     6)
         recovery
+        ;;
+    7)
+        do_quickstart
         ;;
     q | Q)
         echo "退出"
