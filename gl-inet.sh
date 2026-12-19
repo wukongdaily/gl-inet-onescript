@@ -184,7 +184,6 @@ run_quick_install() {
     recovery_opkg_settings
     do_istore_generic
     install_istore_os_style
-    update_luci_app_quickstart
     setup_base_init
     do_install_ui_helper
     show_completion_message
@@ -226,7 +225,7 @@ while true; do
     echo " 4. 设置风扇开始工作的温度(仅限MT3000)"
     echo " 5. 恢复原厂OPKG配置软件包"
     echo
-    echo " 6. 更新luci-app-quickstart"
+    echo " 6. 安装istoreos风格的首页和网络向导"
     echo " 7. 安装Argon紫色主题"
     echo " 8. 安装文件管理器"
     light_magenta " 9. MT3000一键更换分区"
