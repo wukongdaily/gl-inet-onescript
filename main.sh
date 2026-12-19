@@ -126,13 +126,25 @@ auto_detect_and_run() {
     
     case "$gl_name" in
         *BE6500* | *be6500*)
-            download_and_run_script "be6500.sh"
+            if command -v apk > /dev/null 2>&1; then
+                download_and_run_script "gl-inet-op25.sh"
+            else
+                download_and_run_script "be6500.sh"
+            fi
         ;;
         *BE9300* | *be9300*)
-            download_and_run_script "be9300.sh"
+            if command -v apk > /dev/null 2>&1; then
+                download_and_run_script "gl-inet-op25.sh"
+            else
+                download_and_run_script "be9300.sh"
+            fi
         ;;
         *BE3600* | *be3600*)
-            download_and_run_script "be3600.sh"
+            if command -v apk > /dev/null 2>&1; then
+                download_and_run_script "gl-inet-op25.sh"
+            else
+                download_and_run_script "be3600.sh"
+            fi
         ;;
         *MT5000* | *mt5000*)
             if command -v apk > /dev/null 2>&1; then
@@ -149,7 +161,11 @@ auto_detect_and_run() {
             fi
         ;;
         *E5800* | *e5800* | *Mudi* | *mudi*)
-            download_and_run_script "mudi7.sh"
+            if command -v apk > /dev/null 2>&1; then
+                download_and_run_script "gl-inet-op25.sh"
+            else
+                download_and_run_script "mudi7.sh"
+            fi
         ;;
         *MT-3000* | *mt3000* | *MT3000*)
             if grep -q "25\." /etc/openwrt_release 2>/dev/null; then
@@ -213,13 +229,25 @@ select_model() {
     
     case $choice in
         1)
-            download_and_run_script "be6500.sh"
+            if command -v apk > /dev/null 2>&1; then
+                download_and_run_script "gl-inet-op25.sh"
+            else
+                download_and_run_script "be6500.sh"
+            fi
         ;;
         2)
-            download_and_run_script "be9300.sh"
+            if command -v apk > /dev/null 2>&1; then
+                download_and_run_script "gl-inet-op25.sh"
+            else
+                download_and_run_script "be9300.sh"
+            fi
         ;;
         3)
-            download_and_run_script "be3600.sh"
+            if command -v apk > /dev/null 2>&1; then
+                download_and_run_script "gl-inet-op25.sh"
+            else
+                download_and_run_script "be3600.sh"
+            fi
         ;;
         4)
             if command -v apk > /dev/null 2>&1; then
@@ -232,7 +260,11 @@ select_model() {
             download_and_run_script "mt3600.sh"
         ;;
         6)
-            download_and_run_script "mudi7.sh"
+            if command -v apk > /dev/null 2>&1; then
+                download_and_run_script "gl-inet-op25.sh"
+            else
+                download_and_run_script "mudi7.sh"
+            fi
         ;;
         7 | 8 | 9)
             download_and_run_script "gl-inet.sh"
