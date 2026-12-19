@@ -135,7 +135,11 @@ auto_detect_and_run() {
             download_and_run_script "be3600.sh"
         ;;
         *MT5000* | *mt5000*)
-            download_and_run_script "mt5000.sh"
+            if command -v apk > /dev/null 2>&1; then
+                download_and_run_script "gl-inet-op25.sh"
+            else
+                download_and_run_script "mt5000.sh"
+            fi
         ;;
         *MT3600* | *mt3600* | *mt3600be* | *MT3600BE*)
             if echo "$gl_name" | grep -qi "mt3600be" && grep -q "25\." /etc/openwrt_release 2>/dev/null; then
@@ -218,7 +222,11 @@ select_model() {
             download_and_run_script "be3600.sh"
         ;;
         4)
-            download_and_run_script "mt5000.sh"
+            if command -v apk > /dev/null 2>&1; then
+                download_and_run_script "gl-inet-op25.sh"
+            else
+                download_and_run_script "mt5000.sh"
+            fi
         ;;
         5)
             download_and_run_script "mt3600.sh"
