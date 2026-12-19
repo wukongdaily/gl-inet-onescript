@@ -39,15 +39,15 @@ do_install_istore() {
     do_install_needs
 }
 
-# 安装 istoreos 风格的首页和网络向导（走 download_luci_quickstart 完整序列，单独菜单触发）
+# 安装 istoreos 风格的首页和网络向导（OP25 走 is-opkg 兼容层，单独菜单触发）
 do_install_quickstart_istoreos() {
     if [ ! -f "$STYLE_FLAG" ]; then
         red "请先执行选项 1（一键安装风格化）完成基础环境，再安装 istoreos 风格的首页和网络向导。"
         return 1
     fi
-    download_lib_quickstart
-    download_luci_quickstart
-    opkg install /tmp/ipk_downloads/*.ipk
+    # OP25 是 apk 包管理器，必须走 is-opkg 兼容层，不能下载/安装 opkg 的 .ipk
+    is-opkg install luci-i18n-quickstart-zh-cn
+    wget -O /etc/config/quickstart "$HTTP_HOST/config/quickstart"
     do_install_new_quickstart
 }
 
