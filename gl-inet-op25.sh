@@ -4,7 +4,7 @@
 
 HTTP_HOST="https://cafe.cpolar.cn/wkdaily/gl/raw/branch/main"
 LIB_COMMON="/tmp/lib-common.sh"
-# 标记“已完成一键风格化”的持久文件（/etc 为 overlay，重启保留）；第 6 项据此判断前置条件
+# 标记“已完成一键风格化”的持久文件（/etc 为 overlay，重启保留）；第 5 项据此判断前置条件
 STYLE_FLAG="/etc/gl-toolbox-op25.style"
 
 # 设置全局命令 g
@@ -37,15 +37,6 @@ do_install_istore() {
     sh /tmp/istore.run
     echo "iStore商店安装完成"
     do_install_needs
-}
-
-# 安装首页和网络向导
-do_install_quickstart() {
-    echo "正在安装首页和网络向导"
-    is-opkg install luci-i18n-quickstart-zh-cn
-    # 去除磁盘显示和网口IP信息
-    wget -O /etc/config/quickstart "$HTTP_HOST/config/quickstart"
-    echo "首页和网络向导安装完成"
 }
 
 # 安装 istoreos 风格的首页和网络向导（走 download_luci_quickstart 完整序列，单独菜单触发）
@@ -136,9 +127,8 @@ while true; do
     echo
     echo " 2. 安装Argon紫色主题"
     echo " 3. 安装iStore商店"
-    echo " 4. 安装首页和网络向导"
-    echo " 5. 安装个性化辅助UI"
-    echo " 6. 安装istoreos风格的首页和网络向导"
+    echo " 4. 安装个性化辅助UI"
+    echo " 5. 安装istoreos风格的首页和网络向导"
     echo
     echo " Q. 退出本程序"
     echo
@@ -155,12 +145,9 @@ while true; do
             do_install_istore
         ;;
         4)
-            do_install_quickstart
-        ;;
-        5)
             do_install_ui_helper_apk
         ;;
-        6)
+        5)
             do_install_quickstart_istoreos
         ;;
         q | Q)
