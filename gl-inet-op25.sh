@@ -4,6 +4,8 @@
 
 HTTP_HOST="https://cafe.cpolar.cn/wkdaily/gl/raw/branch/main"
 LIB_COMMON="/tmp/lib-common.sh"
+# 标记“已完成一键风格化”的持久文件（/etc 为 overlay，重启保留）；第 6 项据此判断前置条件
+STYLE_FLAG="/etc/gl-toolbox-op25.style"
 
 # 设置全局命令 g
 cp -f "$0" /usr/bin/g
@@ -48,6 +50,10 @@ do_install_quickstart() {
 
 # 安装 istoreos 风格的首页和网络向导（走 download_luci_quickstart 完整序列，单独菜单触发）
 do_install_quickstart_istoreos() {
+    if [ ! -f "$STYLE_FLAG" ]; then
+        red "请先执行选项 1（一键安装风格化）完成基础环境，再安装 istoreos 风格的首页和网络向导。"
+        return 1
+    fi
     download_lib_quickstart
     download_luci_quickstart
     opkg install /tmp/ipk_downloads/*.ipk
@@ -98,6 +104,7 @@ EOF
     do_install_istore
     add_author_info
     do_install_ui_helper_apk
+    : > "$STYLE_FLAG"
     echo "安装完毕！请使用8080端口访问luci界面：http://192.168.8.1:8080"
 }
 
