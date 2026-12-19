@@ -46,6 +46,14 @@ do_install_quickstart() {
     echo "首页和网络向导安装完成"
 }
 
+# 安装 istoreos 风格的首页和网络向导（走 download_luci_quickstart 完整序列，单独菜单触发）
+do_install_quickstart_istoreos() {
+    download_lib_quickstart
+    download_luci_quickstart
+    opkg install /tmp/ipk_downloads/*.ipk
+    do_install_new_quickstart
+}
+
 # 设置默认风扇开始工作的温度
 do_setup_default_temp() {
     echo "正在设置默认风扇开始工作的温度"
@@ -88,7 +96,6 @@ EOF
     do_setup_default_temp
     do_install_argon_apk
     do_install_istore
-    do_install_quickstart
     add_author_info
     do_install_ui_helper_apk
     echo "安装完毕！请使用8080端口访问luci界面：http://192.168.8.1:8080"
@@ -124,6 +131,7 @@ while true; do
     echo " 3. 安装iStore商店"
     echo " 4. 安装首页和网络向导"
     echo " 5. 安装个性化辅助UI"
+    echo " 6. 安装istoreos风格的首页和网络向导"
     echo
     echo " Q. 退出本程序"
     echo
@@ -144,6 +152,9 @@ while true; do
         ;;
         5)
             do_install_ui_helper_apk
+        ;;
+        6)
+            do_install_quickstart_istoreos
         ;;
         q | Q)
             echo "退出"
