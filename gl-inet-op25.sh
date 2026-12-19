@@ -77,12 +77,53 @@ do_install_needs() {
 }
 
 # ============================================================================
+# APK --allow-untrusted 开关（针对 OP25 的 apk 包管理器）
+# 改 /usr/libexec/package-manager-call 里的 action="add" ↔ action="add --allow-untrusted"
+# ============================================================================
+APK_PM_CALL="/usr/libexec/package-manager-call"
+
+apk_untrusted_state() {
+    if [ -f "$APK_PM_CALL" ] && grep -q 'action="add --allow-untrusted"' "$APK_PM_CALL" 2>/dev/null; then
+        echo "on"
+    else
+        echo "off"
+    fi
+}
+
+apk_untrusted_enable() {
+    if [ ! -f "$APK_PM_CALL" ]; then
+        red "未找到 $APK_PM_CALL，跳过 --allow-untrusted 设置"
+        return 1
+    fi
+    sed -i 's/^[[:space:]]*action="add"$/                action="add --allow-untrusted"/' "$APK_PM_CALL"
+    green "已开启：apk add 默认追加 --allow-untrusted"
+}
+
+apk_untrusted_disable() {
+    if [ ! -f "$APK_PM_CALL" ]; then
+        red "未找到 $APK_PM_CALL，跳过"
+        return 1
+    fi
+    sed -i 's/^[[:space:]]*action="add --allow-untrusted"$/                action="add"/' "$APK_PM_CALL"
+    green "已关闭：恢复为 apk add"
+}
+
+apk_untrusted_toggle() {
+    if [ "$(apk_untrusted_state)" = "on" ]; then
+        apk_untrusted_disable
+    else
+        apk_untrusted_enable
+    fi
+}
+
+# ============================================================================
 # 一键执行函数
 # ============================================================================
 run_quick_install() {
     green "正在安装 LuCI 管理界面..."
     sh /usr/bin/init_luci.sh web > /dev/null 2>&1
     green "LuCI 安装完成"
+    apk_untrusted_enable
     if ! command -v tty > /dev/null 2>&1; then
         cat > /usr/bin/tty << 'EOF'
 #!/bin/sh
@@ -113,6 +154,8 @@ fi
 while true; do
     clear
     gl_name=$(get_router_name)
+    au_state=$(apk_untrusted_state)
+    [ "$au_state" = "on" ] && au_txt="已开启" || au_txt="已关闭"
     echo "***********************************************************************"
     echo "*      一键安装工具箱(for gl-inet Router)"
     echo "*      OP25固件专用 by @wukongdaily"
@@ -122,6 +165,8 @@ while true; do
     green "*******GL-iNet MT-3000 op25"
     green "*******GL-iNet MT-6000 op25"
     green "*******GL-iNet MT-3600BE op25"
+    green "*******GL-iNet MT-5000 op25"
+    green "*******GL-iNet VB7200BE op25"
     echo
     light_magenta " 1. 一键安装风格化"
     echo
@@ -129,6 +174,7 @@ while true; do
     echo " 3. 安装iStore商店"
     echo " 4. 安装个性化辅助UI"
     echo " 5. 安装istoreos风格的首页和网络向导"
+    echo " 6. APK --allow-untrusted 开关 (当前: $au_txt)"
     echo
     echo " Q. 退出本程序"
     echo
@@ -149,6 +195,9 @@ while true; do
         ;;
         5)
             do_install_quickstart_istoreos
+        ;;
+        6)
+            apk_untrusted_toggle
         ;;
         q | Q)
             echo "退出"
