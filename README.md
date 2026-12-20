@@ -24,8 +24,8 @@
 
 
 <a href="https://wkdaily.cpolar.top/01" target="_blank">
-  <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png"
-       alt="Buy Me A Coffee"
+  <img src="https://cafe.cpolar.cn/wkdaily/gl/raw/branch/main/assets/sponsor-banner.png"
+       alt="请作者喝杯咖啡，支持项目持续更新"
        style="width:20%; height:auto;">
 </a>
 
