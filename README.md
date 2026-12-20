@@ -62,27 +62,6 @@ src/gz telephony https://mirrors.aliyun.com/openwrt/releases/24.10.4/packages/aa
 
 ---
 
-## 📁 项目结构
-
-```
-gl/
-├── main.sh              # 主入口脚本
-├── lib/
-│   └── lib-common.sh    # 公共函数库
-├── be6500.sh            # BE6500专用脚本
-├── be9300.sh            # BE9300专用脚本
-├── be3600.sh            # BE3600专用脚本
-├── mt5000.sh            # MT5000专用脚本
-├── mt3600.sh            # MT3600专用脚本
-├── mudi7.sh             # Mudi 7 (GL-E5800)专用脚本
-├── gl-inet.sh           # MT2500/3000/6000通用脚本
-├── gl-inet-op24.sh      # OP24固件专用脚本
-└── mt-3000/
-    └── mt3000.sh        # MT3000换分区助手
-```
-
----
-
 ## 📊 关于匿名使用统计
 
 为了了解有多少人在用、用的是什么机型，本脚本在运行时会产生**匿名统计**，透明说明如下：
