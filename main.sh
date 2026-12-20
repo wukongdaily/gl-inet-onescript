@@ -110,6 +110,11 @@ download_and_run_script() {
     local trace="u=$INSTALL_ID"
     [ -n "$TZ_HINT" ] && trace="$trace&z=$TZ_HINT"
     [ -n "$PROVINCE" ] && trace="$trace&r=$PROVINCE"
+    # 机型标识：取 get_router_name 首个字段（/proc/gl-hw-info/model），
+    # 让服务端按真实机型统计，而不是按被拉取的脚本名（op25 等通用脚本会被多机型共用）
+    local model_id
+    model_id=$(get_router_name | awk '{print $1}' | tr -cd 'A-Za-z0-9._-' | cut -c1-32)
+    [ -n "$model_id" ] && trace="$trace&m=$model_id"
     wget -O "$script_path" "$HTTP_HOST/$script_name?$trace" 2>/dev/null || {
         red "下载 $script_name 失败"
         return 1
