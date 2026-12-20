@@ -148,7 +148,7 @@ setup_base_init() {
 }
 
 show_completion_message() {
-    green "安装完毕！请使用8080端口访问luci界面：http://192.168.8.1:8080"
+    green "安装完毕！"
     green "作者更多动态务必收藏：https://wukongdaily.github.io/"
 }
 
@@ -345,7 +345,7 @@ download_lib_quickstart() {
 # ============================================================================
 do_install_new_quickstart() {
     hide_ui_elements
-    green "首页风格安装完毕！请使用8080端口访问luci界面：http://192.168.8.1:8080"
+    green "首页风格安装完毕！"
     green "作者更多动态务必收藏：https://wukongdaily.github.io/"
 }
 
