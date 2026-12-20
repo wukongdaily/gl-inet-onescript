@@ -324,6 +324,28 @@ show_main_menu() {
     echo
 }
 
+## 机型白名单：仅支持 GL.iNet 指定机型（与 lib/lib-common.sh 的 SUPPORTED_MODELS 保持同步）
+SUPPORTED_MODELS="mt2500a mt3000 mt6000 mt3600 mt5000 be3600 be6500 be9300 e5800 mudi7 vb7200be"
+SUPPORTED_MODELS_DESC="MT2500A / MT3000 / MT6000 / MT3600(BE) / MT5000 / BE3600 / BE6500 / BE9300 / Mudi7(E5800) / VB7200BE"
+
+check_model_supported() {
+    local raw model
+    raw=$(get_router_name)
+    model=$(printf '%s' "$raw" | awk '{print $1}' | tr -cd 'A-Za-z0-9' | tr 'A-Z' 'a-z')
+    for m in $SUPPORTED_MODELS; do
+        case "$model" in
+            *"$m"*) return 0 ;;
+        esac
+    done
+    red "抱歉，暂不支持该机型: ${raw:-未知}"
+    echo "本工具箱仅支持 GL.iNet 以下机型：$SUPPORTED_MODELS_DESC"
+    return 1
+}
+
+if ! check_model_supported; then
+    exit 1
+fi
+
 ## 主循环
 while true; do
     show_main_menu

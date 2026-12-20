@@ -118,6 +118,11 @@ run_quick_install() {
 # ============================================================================
 load_common_lib
 
+# 仅支持 GL.iNet 指定机型（白名单见 lib-common.sh）
+if ! check_model_supported; then
+    exit 1
+fi
+
 # 检查是否传入 --quick 参数
 if [ "$1" = "--quick" ] || [ "$1" = "-q" ]; then
     run_quick_install

@@ -8,6 +8,17 @@ green() { echo -e "\033[32m\033[01m$1\033[0m"; }
 yellow() { echo -e "\033[33m\033[01m$1\033[0m"; }
 cyan() { echo -e "\033[38;2;0;255;255m$1\033[0m"; }
 
+# 机型白名单：本工具仅支持 GL.iNet MT-3000
+_m=$(head -n1 /proc/gl-hw-info/model 2>/dev/null | tr -cd 'A-Za-z0-9' | tr 'A-Z' 'a-z')
+case "$_m" in
+    *mt3000*) ;;
+    *)
+        red "抱歉，暂不支持该机型: ${_m:-未知}"
+        echo "本工具仅支持 GL.iNet MT-3000"
+        exit 1
+    ;;
+esac
+
 install_depends_apps() {
     cyan "正在安装必备工具..."
     opkg update >/dev/null 2>&1
