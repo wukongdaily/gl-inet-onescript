@@ -43,8 +43,8 @@ get_router_hostname() {
 # 维护新机型：在 SUPPORTED_MODELS 追加去横杠的小写标识（可只写前缀，
 # 如 mt3600 同时覆盖 mt3600be）。main.sh 不加载本库，名单在 main.sh 内有同步副本。
 # ============================================================================
-SUPPORTED_MODELS="mt2500a mt3000 mt6000 mt3600 mt5000 be3600 be6500 be9300 e5800 mudi7 vb7200be"
-SUPPORTED_MODELS_DESC="MT2500A / MT3000 / MT6000 / MT3600(BE) / MT5000 / BE3600 / BE6500 / BE9300 / Mudi7(E5800) / VB7200BE"
+SUPPORTED_MODELS="mt2500a mt3000 mt6000 mt3600 mt5000 be3600 be6500 be9300 be14000 e5800 mudi7 vb7200be"
+SUPPORTED_MODELS_DESC="MT2500A / MT3000 / MT6000 / MT3600(BE) / MT5000 / BE3600 / BE6500 / BE9300 / BE14000 / Mudi7(E5800) / VB7200BE"
 
 check_model_supported() {
     local raw model

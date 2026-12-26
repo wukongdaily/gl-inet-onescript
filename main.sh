@@ -151,6 +151,13 @@ auto_detect_and_run() {
                 download_and_run_script "be3600.sh"
             fi
         ;;
+        *BE14000* | *be14000*)
+            if command -v apk > /dev/null 2>&1; then
+                download_and_run_script "gl-inet-op25.sh"
+            else
+                download_and_run_script "gl-inet-op24.sh"
+            fi
+        ;;
         *MT5000* | *mt5000*)
             if command -v apk > /dev/null 2>&1; then
                 download_and_run_script "gl-inet-op25.sh"
@@ -228,6 +235,8 @@ select_model() {
     green "14. GL-iNet MT-3600BE (OP25固件)"
     green "15. GL-iNet VB7200BE (OP25固件)"
     echo
+    green "16. GL-iNet BE-14000"
+    echo
     echo " Q. 退出"
     echo
     read -p "请输入选项: " choice
@@ -293,6 +302,13 @@ select_model() {
         15)
             download_and_run_script "gl-inet-op25.sh"
         ;;
+        16)
+            if command -v apk > /dev/null 2>&1; then
+                download_and_run_script "gl-inet-op25.sh"
+            else
+                download_and_run_script "gl-inet-op24.sh"
+            fi
+        ;;
         q | Q)
             echo "退出"
             exit 0
@@ -325,8 +341,8 @@ show_main_menu() {
 }
 
 ## 机型白名单：仅支持 GL.iNet 指定机型（与 lib/lib-common.sh 的 SUPPORTED_MODELS 保持同步）
-SUPPORTED_MODELS="mt2500a mt3000 mt6000 mt3600 mt5000 be3600 be6500 be9300 e5800 mudi7 vb7200be"
-SUPPORTED_MODELS_DESC="MT2500A / MT3000 / MT6000 / MT3600(BE) / MT5000 / BE3600 / BE6500 / BE9300 / Mudi7(E5800) / VB7200BE"
+SUPPORTED_MODELS="mt2500a mt3000 mt6000 mt3600 mt5000 be3600 be6500 be9300 be14000 e5800 mudi7 vb7200be"
+SUPPORTED_MODELS_DESC="MT2500A / MT3000 / MT6000 / MT3600(BE) / MT5000 / BE3600 / BE6500 / BE9300 / BE14000 / Mudi7(E5800) / VB7200BE"
 
 check_model_supported() {
     local raw model
