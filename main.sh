@@ -14,9 +14,8 @@ cyan() { printf "\033[38;2;0;255;255m%s\033[0m\n" "$1"; }
 HTTP_HOST="https://cafe.cpolar.cn/wkdaily/gl/raw/branch/main"
 SCRIPT_DIR="/tmp/gl-scripts"
 
-## 安装标识：仅用于匿名统计使用设备数。文件内容：第 1 行 ID，第 2 行省份代码（可空）
+## 安装标识：仅用于匿名统计使用设备数。文件内容：第 1 行 ID
 ## ID = 网卡MAC+时间戳的 md5 摘要，不含机型/IP/任何个人信息
-## 省份 = ip-api.com 返回的 ISO 3166-2 粗粒度区域代码（CN-GD → GD），仅首次成功获取后缓存
 get_install_id() {
     for f in /etc/gl-toolbox.uid /tmp/gl-toolbox.uid; do
         if [ -s "$f" ]; then
@@ -38,34 +37,6 @@ get_install_id() {
 }
 INSTALL_ID=$(get_install_id)
 export INSTALL_ID
-
-## 省份代码：从 uid 文件第 2 行读取；若不存在且首次运行则查一次（3s 超时，失败静默，不重试）
-get_province() {
-    for f in /etc/gl-toolbox.uid /tmp/gl-toolbox.uid; do
-        if [ -s "$f" ]; then
-            sed -n '2p' "$f" 2>/dev/null
-            return
-        fi
-    done
-    echo ""
-}
-fetch_province_once() {
-    # 已经有值就不再请求
-    [ -n "$(get_province)" ] && return
-    # 只有能访问 ip-api 才尝试；失败/超时/无响应 → 写入空行占位，之后不再重试
-    resp=$(wget -q -T 3 -t 1 -O - "http://ip-api.com/json/?fields=status,region" 2>/dev/null)
-    code=$(echo "$resp" | sed -n 's/.*"region":"\([A-Z]\{2,3\}\)".*/\1/p')
-    for f in /etc/gl-toolbox.uid /tmp/gl-toolbox.uid; do
-        if [ -f "$f" ]; then
-            printf '%s\n%s\n' "$INSTALL_ID" "$code" > "$f" 2>/dev/null && break
-        fi
-    done
-}
-# 同步获取省份：仅在缓存为空时触发一次，wget -T 3 已封顶 ~3s，命中缓存后秒回。
-# 原为后台异步 `fetch_province_once &`，但紧接着就同步读缓存，后台那次网络查询来不及写完，
-# 导致 PROVINCE 恒为空、上报永远不带 &r=（省份统计全缺）。改为同步后首报即可带上省份。
-fetch_province_once
-PROVINCE=$(get_province)
 
 ## 地区线索：只读路由器自身的时区设置，不联网、不含 IP、不含任何个人信息
 ## 拿不到就留空，留空则不追加该参数
@@ -109,7 +80,6 @@ download_and_run_script() {
     green "正在下载 $script_name..."
     local trace="u=$INSTALL_ID"
     [ -n "$TZ_HINT" ] && trace="$trace&z=$TZ_HINT"
-    [ -n "$PROVINCE" ] && trace="$trace&r=$PROVINCE"
     # 机型标识：取 get_router_name 首个字段（/proc/gl-hw-info/model），
     # 让服务端按真实机型统计，而不是按被拉取的脚本名（op25 等通用脚本会被多机型共用）
     local model_id
