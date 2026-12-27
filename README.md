@@ -87,7 +87,6 @@ src/gz telephony https://mirrors.aliyun.com/openwrt/releases/24.10.4/packages/aa
 | 主题 | [luci-theme-carbon](https://github.com/mrjoechen/luci-theme-carbon)（mrjoechen） | 菜单「安装Carbon主题」，玻璃拟态风格 |
 | 插件 | [@VMatrices](https://github.com/VMatrices) | 个性化 UI 辅助插件（glinjector） |
 | 插件 | [VedioTalk](https://xz.vumstar.com/) | 高级卸载插件 |
-| 创意应用 | [gl-inet-mt3000-openclash-switch](https://github.com/parentalclash/gl-inet-mt3000-openclash-switch) | MT3000 开关快捷定制 |
 
 ### Carbon 主题的再分发说明
 
@@ -100,4 +99,4 @@ src/gz telephony https://mirrors.aliyun.com/openwrt/releases/24.10.4/packages/aa
 ## 🔗 相关链接
 
 - 作者导航站：https://wukongdaily.github.io
-- 项目赞助：https://wkdaily.cpolar.cn/01
+- 社区推荐（未集成，仅供延伸阅读）：[gl-inet-mt3000-openclash-switch —— MT3000 开关快捷定制](https://github.com/parentalclash/gl-inet-mt3000-openclash-switch)
