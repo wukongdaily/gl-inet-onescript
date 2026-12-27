@@ -94,6 +94,23 @@ do_install_filemanager() {
     echo "重新登录web页面,然后您可以访问: http://192.168.8.1/cgi-bin/luci/admin/services/linkease/file/?path=/root"
 }
 
+# 安装 Carbon 主题（上游 github.com/mrjoechen/luci-theme-carbon，Apache-2.0，见 theme/carbon/NOTICE.md）
+# 优先官方安装脚本（内嵌签名 apk/ipk 与公钥、自动适配包管理器和依赖），失败回退直装 ipk
+do_install_carbon() {
+    echo "正在安装 Carbon 主题..."
+    if wget -O /tmp/carbon-install.sh "$HTTP_HOST/theme/carbon/carbon-install.sh" 2>/dev/null && sh /tmp/carbon-install.sh; then
+        green "Carbon 主题安装完成，请退出并重新登录 LuCI 使仪表盘权限生效"
+        return 0
+    fi
+    echo "官方安装脚本未成功，回退为直接安装包..."
+    wget -O /tmp/carbon.ipk "$HTTP_HOST/theme/carbon/luci-theme-carbon_1.2.6-r1_all.ipk" 2>/dev/null && opkg install /tmp/carbon.ipk
+    if [ $? -eq 0 ]; then
+        green "Carbon 主题安装完成，请退出并重新登录 LuCI 使仪表盘权限生效"
+    else
+        red "Carbon 主题安装失败，请检查网络或反馈 issue"
+    fi
+}
+
 # ============================================================================
 # 一键执行函数
 # ============================================================================
@@ -146,11 +163,12 @@ while true; do
     echo
     light_magenta " 1. $result"
     echo
-    echo " 2. 设置风扇开始工作的温度(仅限MT3000)"
-    echo " 3. 安装Argon紫色主题"
-    echo " 4. 安装文件管理器"
-    light_magenta " 5. 隐藏首页非必要UI元素"
-    light_magenta " 6. 安装个性化UI辅助插件(by VMatrices)"
+    echo " 2. 安装Carbon主题"
+    echo " 3. 设置风扇开始工作的温度(仅限MT3000)"
+    echo " 4. 安装Argon紫色主题"
+    echo " 5. 安装文件管理器"
+    light_magenta " 6. 隐藏首页非必要UI元素"
+    light_magenta " 7. 安装个性化UI辅助插件(by VMatrices)"
     echo
     echo " Q. 退出本程序"
     echo
@@ -161,6 +179,9 @@ while true; do
         run_quick_install
         ;;
     2)
+        do_install_carbon
+        ;;
+    3)
         case "$gl_name" in
         *3000*)
             set_glfan_temp
@@ -171,16 +192,16 @@ while true; do
             ;;
         esac
         ;;
-    3)
+    4)
         do_install_argon_skin
         ;;
-    4)
+    5)
         do_install_filemanager
         ;;
-    5)
+    6)
         hide_ui_elements
         ;;
-    6)
+    7)
         do_install_ui_helper
         ;;
     q | Q)

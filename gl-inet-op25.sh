@@ -30,6 +30,23 @@ do_install_argon_apk() {
     echo "argon紫色主题安装完成"
 }
 
+# 安装 Carbon 主题（上游 github.com/mrjoechen/luci-theme-carbon，Apache-2.0，见 theme/carbon/NOTICE.md）
+# 优先官方安装脚本（内嵌签名 apk/ipk 与公钥、自动适配包管理器和依赖），失败回退直装
+do_install_carbon() {
+    echo "正在安装 Carbon 主题..."
+    if wget -O /tmp/carbon-install.sh "$HTTP_HOST/theme/carbon/carbon-install.sh" 2>/dev/null && sh /tmp/carbon-install.sh; then
+        green "Carbon 主题安装完成，请退出并重新登录 LuCI 使仪表盘权限生效"
+        return 0
+    fi
+    echo "官方安装脚本未成功，回退为直接安装包..."
+    wget -O /tmp/carbon.apk "$HTTP_HOST/theme/carbon/luci-theme-carbon-1.2.6-r1.apk" 2>/dev/null && apk add --allow-untrusted /tmp/carbon.apk
+    if [ $? -eq 0 ]; then
+        green "Carbon 主题安装完成，请退出并重新登录 LuCI 使仪表盘权限生效"
+    else
+        red "Carbon 主题安装失败，请检查网络或反馈 issue"
+    fi
+}
+
 # 安装iStore商店
 do_install_istore() {
     echo "正在安装iStore商店"
@@ -175,11 +192,12 @@ while true; do
     echo
     light_magenta " 1. 一键安装风格化"
     echo
-    echo " 2. 安装Argon紫色主题"
-    echo " 3. 安装iStore商店"
-    echo " 4. 安装个性化辅助UI"
-    echo " 5. 安装istoreos风格的首页和网络向导"
-    echo " 6. APK --allow-untrusted 开关 (当前: $au_txt)"
+    echo " 2. 安装Carbon主题"
+    echo " 3. 安装Argon紫色主题"
+    echo " 4. 安装iStore商店"
+    echo " 5. 安装个性化辅助UI"
+    echo " 6. 安装istoreos风格的首页和网络向导"
+    echo " 7. APK --allow-untrusted 开关 (当前: $au_txt)"
     echo
     echo " Q. 退出本程序"
     echo
@@ -190,18 +208,21 @@ while true; do
             run_quick_install
         ;;
         2)
-            do_install_argon_apk
+            do_install_carbon
         ;;
         3)
-            do_install_istore
+            do_install_argon_apk
         ;;
         4)
-            do_install_ui_helper_apk
+            do_install_istore
         ;;
         5)
-            do_install_quickstart_istoreos
+            do_install_ui_helper_apk
         ;;
         6)
+            do_install_quickstart_istoreos
+        ;;
+        7)
             apk_untrusted_toggle
         ;;
         q | Q)
