@@ -75,6 +75,28 @@ src/gz telephony https://mirrors.aliyun.com/openwrt/releases/24.10.4/packages/aa
 
 ---
 
+## 🙏 鸣谢与第三方组件
+
+本工具箱在开发与集成过程中参照、使用了以下开源项目与插件，衷心感谢各位作者：
+
+| 类别 | 项目 / 作者 | 在本工具箱中的用途 |
+|---|---|---|
+| 引用项目 | [iStore 应用商店](https://github.com/linkease/istore)（linkease） | 应用商店与文件管理器等能力 |
+| 引用项目 | [iStoreOS](https://site.istoreos.com) | 整体风格与生态来源 |
+| 主题 | [luci-theme-argon](https://github.com/jerrykuku/luci-theme-argon)（jerrykuku） | 一键风格化中的 Argon 紫色主题 |
+| 主题 | [luci-theme-carbon](https://github.com/mrjoechen/luci-theme-carbon)（mrjoechen） | 菜单「安装Carbon主题」，玻璃拟态风格 |
+| 插件 | [@VMatrices](https://github.com/VMatrices) | 个性化 UI 辅助插件（glinjector） |
+| 插件 | [VedioTalk](https://xz.vumstar.com/) | 高级卸载插件 |
+| 创意应用 | [gl-inet-mt3000-openclash-switch](https://github.com/parentalclash/gl-inet-mt3000-openclash-switch) | MT3000 开关快捷定制 |
+
+### Carbon 主题的再分发说明
+
+仓库 `theme/carbon/` 内的安装包与安装脚本**非本项目原创**，取自上游官方 Releases 仅为方便国内设备从自建 Gitea 快速安装：
+
+- 上游仓库：[mrjoechen/luci-theme-carbon](https://github.com/mrjoechen/luci-theme-carbon) ｜ 许可证：**Apache License 2.0**（全文见 `theme/carbon/LICENSE`）
+- 镜像版本：**v1.2.6**，已按上游 `SHA256SUMS` 校验一致，详见 [`theme/carbon/NOTICE.md`](theme/carbon/NOTICE.md)
+- 上游另包含：[Simple Icons](https://simpleicons.org) 品牌图标（CC0 1.0）、IEEE MA-L 的 MAC 厂商前缀数据
+
 ## 🔗 相关链接
 
 - 作者导航站：https://wukongdaily.github.io
