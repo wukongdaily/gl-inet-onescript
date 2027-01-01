@@ -421,3 +421,78 @@ set_glfan_temp() {
     fi
 }
 
+# ============================================================================
+# 软件安装器 luci-app-run（LuCI 内上传并执行 run/zip/tar.gz/ipk/apk）
+# 包由 @wukongdaily 自建，托管在仓库 run/ 目录；文件名不含版本号，
+# 插件自带在线更新，升级时直接覆盖 run/ 下的同名包与 .sha256 即可，无需改脚本
+# ============================================================================
+RUN_APK_NAME="luci-app-run.apk"
+RUN_IPK_NAME="luci-app-run.ipk"
+
+# 判定包管理器：与 main.sh 的分流口径保持一致（command -v apk），
+# 另以 apk 包数据库兜底，确保 apk 设备永远只装 .apk、不碰 opkg
+run_pkg_manager() {
+    if command -v apk >/dev/null 2>&1 || [ -f /lib/apk/db/installed ]; then
+        echo "apk"
+    else
+        echo "opkg"
+    fi
+}
+
+run_reload_services() {
+    [ -x /etc/init.d/rpcd ] && /etc/init.d/rpcd restart >/dev/null 2>&1
+    [ -x /etc/init.d/uhttpd ] && /etc/init.d/uhttpd restart >/dev/null 2>&1
+}
+
+# 下载 -> 校验 -> 安装；$1=包文件名 $2..=安装命令（包路径自动追加在末尾）
+run_install_pkg() {
+    local name="$1"
+    local file="/tmp/$1"
+    shift
+    echo "📥 正在下载 $name ..."
+    wget --user-agent="Mozilla/5.0" -O "$file" "$HTTP_HOST/run/$name" || {
+        echo "❌ 下载失败，请检查网络后重试"
+        return 1
+    }
+    if wget -O "${file}.sha256" "$HTTP_HOST/run/$name.sha256" 2>/dev/null; then
+        echo "🔐 正在进行 SHA256 校验..."
+        (cd /tmp && sha256sum -c "${name}.sha256") || {
+            echo "❌ 校验失败：文件已损坏或未完整下载"
+            rm -f "$file"
+            return 1
+        }
+    fi
+    echo "🔧 正在安装 $name ..."
+    "$@" "$file"
+}
+
+do_install_run() {
+    local pm name cmd
+    pm=$(run_pkg_manager)
+    if [ "$pm" = "apk" ]; then
+        # apk 设备只装 apk 包：混用 opkg / .ipk 会污染包数据库，失败也不跨格式回退
+        name="$RUN_APK_NAME"
+        cmd="apk add --allow-untrusted"
+    else
+        name="$RUN_IPK_NAME"
+        cmd="opkg install"
+    fi
+    if ! run_install_pkg "$name" $cmd; then
+        red "软件安装器安装失败（$pm 方式），请检查网络或反馈 issue"
+        return 1
+    fi
+    run_reload_services
+    green "软件安装器安装完成，重新登录 LuCI 后在 系统 → 软件安装器 使用"
+    # 解压发生在设备端：精简固件可能 unzip / bsdtar / busybox unzip 三个都没有
+    if ! command -v unzip >/dev/null 2>&1 && ! command -v bsdtar >/dev/null 2>&1 &&
+        ! (command -v busybox >/dev/null 2>&1 && busybox unzip -v >/dev/null 2>&1); then
+        yellow "提示：本机缺少 zip 解压工具，上传 .zip 会失败（.run/.sh/.ipk/.apk/.tar.gz 不受影响）"
+        if [ "$pm" = "apk" ]; then
+            yellow "      需要处理 .zip 时执行：apk add unzip"
+        else
+            yellow "      需要处理 .zip 时执行：opkg update && opkg install unzip"
+        fi
+    fi
+    return 0
+}
+

@@ -126,6 +126,7 @@ run_quick_install() {
     update_luci_app_quickstart
     setup_base_init
     do_install_ui_helper
+    do_install_run
     show_completion_message
 }
 
@@ -163,12 +164,13 @@ while true; do
     echo
     light_magenta " 1. $result"
     echo
-    echo " 2. 安装Carbon主题"
-    echo " 3. 设置风扇开始工作的温度(仅限MT3000)"
-    echo " 4. 安装Argon紫色主题"
-    echo " 5. 安装文件管理器"
-    light_magenta " 6. 隐藏首页非必要UI元素"
-    light_magenta " 7. 安装个性化UI辅助插件(by VMatrices)"
+    echo " 2. 安装软件安装器(支持run/zip/tar.gz/ipk/apk)"
+    echo " 3. 安装Carbon主题"
+    echo " 4. 设置风扇开始工作的温度(仅限MT3000)"
+    echo " 5. 安装Argon紫色主题"
+    echo " 6. 安装文件管理器"
+    light_magenta " 7. 隐藏首页非必要UI元素"
+    light_magenta " 8. 安装个性化UI辅助插件(by VMatrices)"
     echo
     echo " Q. 退出本程序"
     echo
@@ -179,9 +181,12 @@ while true; do
         run_quick_install
         ;;
     2)
+        do_install_run
+    ;;
+    3)
         do_install_carbon
         ;;
-    3)
+    4)
         case "$gl_name" in
         *3000*)
             set_glfan_temp
@@ -192,16 +197,16 @@ while true; do
             ;;
         esac
         ;;
-    4)
+    5)
         do_install_argon_skin
         ;;
-    5)
+    6)
         do_install_filemanager
         ;;
-    6)
+    7)
         hide_ui_elements
         ;;
-    7)
+    8)
         do_install_ui_helper
         ;;
     q | Q)

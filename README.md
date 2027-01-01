@@ -1,4 +1,4 @@
-# GL-iNet 系列路由器 一键iStoreOS风格化脚本
+# GL-iNet 系列路由器 一键工具箱
 [![GitHub](https://img.shields.io/github/license/wukongdaily/gl-inet-onescript.svg?label=LICENSE&logo=github&logoColor=%20)](https://github.com/wukongdaily/gl-inet-onescript/blob/master/LICENSE)
 ![GitHub Stars](https://img.shields.io/github/stars/wukongdaily/gl-inet-onescript.svg?style=flat&logo=appveyor&label=Stars&logo=github)
 ![GitHub Forks](https://img.shields.io/github/forks/wukongdaily/gl-inet-onescript.svg?style=flat&logo=appveyor&label=Forks&logo=github)
@@ -46,6 +46,23 @@ sh -c "$(curl -fsSL https://cafe.cpolar.cn/wkdaily/gl/raw/branch/main/main.sh)"
 - GL-iNet MT-2500A / MT-3000 / MT-6000
 - OP24 固件专用脚本
 - OP25 固件专用脚本
+
+
+### 菜单功能一览
+
+运行脚本后进入交互菜单，不同机型/固件的菜单项略有差异，目前包含：
+
+| 菜单项 | 说明 |
+|---|---|
+| 一键安装风格化 | 一次跑完全部步骤：LuCI 初始化、Argon 主题、iStore 商店、个性化辅助 UI、**软件安装器** |
+| 安装软件安装器 | 即 `luci-app-run`。装好后在 LuCI「系统 → 软件安装器」直接上传并执行 `.run / .zip / .tar.gz / .ipk / .apk`，插件支持在线更新，不方便连 SSH 时尤其有用 |
+| 安装 Carbon 主题 | 玻璃拟态风格主题（上游镜像，见下方鸣谢） |
+| 安装 Argon 紫色主题 | 单独安装 / 切换 Argon 主题 |
+| 安装 iStore 商店 | 没走一键安装时可单独安装应用商店 |
+| 安装 istoreos 风格的首页和网络向导 | 替换为 iStoreOS 风格首页与网络向导（依赖 iStore） |
+| 安装个性化 UI 辅助插件 | 来自 [@VMatrices](https://github.com/VMatrices) 的 glinjector |
+| 安装文件管理器 / 隐藏首页非必要元素 / 设置风扇工作温度 / 自定义软件源 / 恢复出厂 | 按机型提供 |
+| 更新脚本 | 自更新到仓库最新版本 |
 
 
 ## 📝 MT3000 OP24固件软件源配置

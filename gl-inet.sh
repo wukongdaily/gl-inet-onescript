@@ -1,5 +1,5 @@
 #!/bin/sh
-# GL-iNet MT-2500A/MT-3000/MT-6000 一键iStoreOS风格化脚本
+# GL-iNet MT-2500A/MT-3000/MT-6000 一键工具箱
 # by @wukongdaily
 
 HTTP_HOST="https://cafe.cpolar.cn/wkdaily/gl/raw/branch/main"
@@ -185,6 +185,7 @@ run_quick_install() {
     install_istore_os_style
     setup_base_init
     do_install_ui_helper
+    do_install_run
     show_completion_message
 }
 
@@ -223,19 +224,20 @@ while true; do
     echo
     light_magenta " 1. $result"
     echo
-    echo " 2. 设置自定义软件源"
-    echo " 3. 删除自定义软件源"
+    echo " 2. 安装软件安装器(支持run/zip/tar.gz/ipk/apk)"
+    echo " 3. 设置自定义软件源"
+    echo " 4. 删除自定义软件源"
     echo
-    echo " 4. 设置风扇开始工作的温度(仅限MT3000)"
-    echo " 5. 恢复原厂OPKG配置软件包"
+    echo " 5. 设置风扇开始工作的温度(仅限MT3000)"
+    echo " 6. 恢复原厂OPKG配置软件包"
     echo
-    echo " 6. 安装istoreos风格的首页和网络向导"
-    echo " 7. 安装Argon紫色主题"
-    echo " 8. 安装文件管理器"
-    light_magenta " 9. MT3000一键更换分区"
-    light_magenta "10. 隐藏首页非必要UI元素"
-    light_magenta "11. 安装个性化UI辅助插件(by VMatrices)"
-    light_magenta "12. 更新脚本"
+    echo " 7. 安装istoreos风格的首页和网络向导"
+    echo " 8. 安装Argon紫色主题"
+    echo " 9. 安装文件管理器"
+    light_magenta "10. MT3000一键更换分区"
+    light_magenta "11. 隐藏首页非必要UI元素"
+    light_magenta "12. 安装个性化UI辅助插件(by VMatrices)"
+    light_magenta "13. 更新脚本"
     echo
     echo " Q. 退出本程序"
     echo
@@ -246,12 +248,15 @@ while true; do
         run_quick_install
         ;;
     2)
+        do_install_run
+    ;;
+    3)
         add_custom_feed
         ;;
-    3)
+    4)
         remove_custom_feed
         ;;
-    4)
+    5)
         case "$gl_name" in
         *3000*)
             set_glfan_temp
@@ -262,28 +267,28 @@ while true; do
             ;;
         esac
         ;;
-    5)
+    6)
         recovery_opkg_settings
         ;;
-    6)
+    7)
         update_luci_app_quickstart
         ;;
-    7)
+    8)
         do_install_argon_skin
         ;;
-    8)
+    9)
         do_install_filemanager
         ;;
-    9)
+    10)
         mt3000_overlay_changed
         ;;
-    10)
+    11)
         hide_ui_elements
         ;;
-    11)
+    12)
         do_install_ui_helper
         ;;
-    12)
+    13)
         update_myself
         ;;
     q | Q)

@@ -1,5 +1,5 @@
 #!/bin/sh
-# GL-iNet BE6500 一键iStoreOS风格化脚本
+# GL-iNet BE6500 一键工具箱
 # by @wukongdaily
 
 HTTP_HOST="https://cafe.cpolar.cn/wkdaily/gl/raw/branch/main"
@@ -61,6 +61,7 @@ run_quick_install() {
     do_istore
     do_install_ui_helper
     : > "$STYLE_FLAG"
+    do_install_run
     show_completion_message
 }
 
@@ -94,21 +95,23 @@ while true; do
 
     light_magenta " 1. $result"
     echo
-    light_magenta " 2. 安装argon紫色主题"
+    light_magenta " 2. 安装软件安装器(支持run/zip/tar.gz/ipk/apk)"
     echo
-    light_magenta " 3. 单独安装iStore商店"
+    light_magenta " 3. 安装argon紫色主题"
     echo
-    light_magenta " 4. 隐藏首页无用元素"
+    light_magenta " 4. 单独安装iStore商店"
     echo
-    light_magenta " 5. 设置风扇工作温度"
+    light_magenta " 5. 隐藏首页无用元素"
     echo
-    light_magenta " 6. 安装个性化UI辅助插件(by VMatrices)"
+    light_magenta " 6. 设置风扇工作温度"
     echo
-    light_magenta " 7. 安装新首页"
+    light_magenta " 7. 安装个性化UI辅助插件(by VMatrices)"
     echo
-    light_magenta " 8. 恢复出厂设置"
+    light_magenta " 8. 安装新首页"
     echo
-    light_magenta " 9. 安装istoreos风格的首页和网络向导"
+    light_magenta " 9. 恢复出厂设置"
+    echo
+    light_magenta "10. 安装istoreos风格的首页和网络向导"
     echo
     echo " Q. 退出本程序"
     echo
@@ -119,27 +122,30 @@ while true; do
         run_quick_install
         ;;
     2)
+        do_install_run
+    ;;
+    3)
         do_install_argon_skin
         ;;
-    3)
+    4)
         do_istore
         ;;
-    4)
+    5)
         hide_ui_elements
         ;;
-    5)
+    6)
         set_glfan_temp
         ;;
-    6)
+    7)
         do_install_ui_helper
         ;;
-    7)
+    8)
         do_install_new_quickstart
         ;;
-    8)
+    9)
         recovery
         ;;
-    9)
+    10)
         do_quickstart
         ;;
     q | Q)

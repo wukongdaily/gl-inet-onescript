@@ -153,6 +153,7 @@ EOF
     do_install_istore
     add_author_info
     do_install_ui_helper_apk
+    do_install_run
     : > "$STYLE_FLAG"
     echo "安装完毕！"
 }
@@ -192,12 +193,13 @@ while true; do
     echo
     light_magenta " 1. 一键安装风格化"
     echo
-    echo " 2. 安装Carbon主题"
-    echo " 3. 安装Argon紫色主题"
-    echo " 4. 安装iStore商店"
-    echo " 5. 安装个性化辅助UI"
-    echo " 6. 安装istoreos风格的首页和网络向导"
-    echo " 7. APK --allow-untrusted 开关 (当前: $au_txt)"
+    echo " 2. 安装软件安装器(支持run/zip/tar.gz/ipk/apk)"
+    echo " 3. 安装Carbon主题"
+    echo " 4. 安装Argon紫色主题"
+    echo " 5. 安装iStore商店"
+    echo " 6. 安装个性化辅助UI"
+    echo " 7. 安装istoreos风格的首页和网络向导"
+    echo " 8. APK --allow-untrusted 开关 (当前: $au_txt)"
     echo
     echo " Q. 退出本程序"
     echo
@@ -208,21 +210,24 @@ while true; do
             run_quick_install
         ;;
         2)
-            do_install_carbon
+            do_install_run
         ;;
         3)
-            do_install_argon_apk
+            do_install_carbon
         ;;
         4)
-            do_install_istore
+            do_install_argon_apk
         ;;
         5)
-            do_install_ui_helper_apk
+            do_install_istore
         ;;
         6)
-            do_install_quickstart_istoreos
+            do_install_ui_helper_apk
         ;;
         7)
+            do_install_quickstart_istoreos
+        ;;
+        8)
             apk_untrusted_toggle
         ;;
         q | Q)
